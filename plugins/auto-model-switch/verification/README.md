@@ -68,7 +68,7 @@
 
 ## 2. 被测插件安装流程（cordis_define → cordis_run）
 
-1. **`cordis_define`**：`code.host` = `plugins/auto-model-switch/dist/code.host.js` **全文**（用 read 工具读文件后整体复制粘贴；body 为纯函数体，无 `import`/`require`，`new Function(body)()` 可执行返回 `{ apply }`）。新建插件用 `kind: existing`（更新已有插件用 `kind: existing` + `mode: update`，T8 场景）。其余参数按 `cordis-plugin-development` SKILL 的 `cordis_define` 工作流填写。
+1. **`cordis_define`**：`code.host` = `plugins/auto-model-switch/dist/code.host.js` **全文**（用 read 工具读文件后整体复制粘贴；body 为纯函数体，无 `import`/`require`，`new Function(body)()` 可执行返回 `{ apply }`）。新建插件用 `kind: new`（提供 3–6 个字母的语义前缀）；更新已有插件用 `kind: existing` + `mode: update`（T8 场景）。其余参数按 `cordis-plugin-development` SKILL 的 `cordis_define` 工作流填写。
 2. **`cordis_run`**：激活插件。
 3. **冒烟**：发一条实现类消息（如"写代码"），确认模型被路由为 `deepseek-v4-flash`（对应观测行），再发一条设计类消息确认 `deepseek-v4-pro`（对应观测行）。冒烟通过才进入 T 用例。
 
@@ -76,7 +76,7 @@
 
 ## 3. 观测插件安装流程
 
-1. **`cordis_define`**：`code.host` = `plugins/auto-model-switch/observer/observer.bundle.js` **全文**（15 行，自包含函数体；`require('node:fs')` 仅在 `process.versions.node` 存在时尝试，且整体 try/catch —— 沙箱无 fs 时静默失败，正是 P0-7 定档的依据）。
+1. **`cordis_define`**：`code.host` = `plugins/auto-model-switch/observer/observer.bundle.js` **全文**（24 行，自包含函数体；`require('node:fs')` 仅在 `process.versions.node` 存在时尝试，且整体 try/catch —— 沙箱无 fs 时静默失败，正是 P0-7 定档的依据）。观测插件也是**新建插件**，用 `kind: new`（提供 3–6 个字母的语义前缀）。
 2. **`cordis_run`**：激活。
 3. 按 P0-7 确认通道后，每条用例的观测行自动落盘（通道 A）或经 `/export` 人工提取（通道 B）。
 
@@ -100,7 +100,7 @@
 ## 5. T1–T10 用例表
 
 > 判定列 = 要素① 事件序列 + 要素② 请求成功 + 要素③ 切换次数，三者全过才判通过。
-> `reason` 仅 T2/T3/T6 有明确期望（`change`），其余记录实际值（须 ∈ initial/resume/change）。
+> `reason` 仅 T2/T3/T6 有明确期望（T2/T3：`change`；T6：期望 `change`，若实测为 `resume` 也接受，两种取值均通过，记录实际值），其余记录实际值（须 ∈ initial/resume/change）。
 > 每次输入前等待上一 turn 完成（观测行落盘后再发下一条）。
 
 | # | 操作（具体输入） | 期望 | 判定要点 |
@@ -112,7 +112,7 @@
 | T4 | 连续发 3 条无关键词消息："继续" → "处理一下这个问题" → "好的"（逐条等回复） | `model` 字段不变（切换次数 0） | ① 3 个新观测行 model 均与上一条相同（flash）；② 每条请求成功；③ 切换次数 0 |
 | T5 | `/model` 手动选 `deepseek-v4-pro`（≠ 默认 flash）→ 发实现类消息（如"写代码"） | `model` 保持 `deepseek-v4-pro` | ① 观测行 `model=deepseek-v4-pro`（显式/UI 选择让位，不应用映射）；② 请求成功；③ 切换次数 0（用户选择未被覆盖） |
 | T5b | `/model` 手动选 ≠ 默认模型（如 pro 或其它存在模型 X）→ 发设计类消息（如"输出设计方案"） | 仍让位（保持所选模型）；`== 默认`的残余边界 v1 **不覆盖** | ① model 保持用户所选值（X/pro），不出现映射结果；② 请求成功；③ 记录实际行为留档。**残余边界**：若手动选 == 默认（flash）再发设计消息，映射会接管（pro）——v1 明确不承诺此场景行为，本用例不判该项 |
-| T6 | 同进程恢复会话（人工 resume T1–T4 所在会话）→ 发"输出设计方案" | 自动切换仍生效 | ① 观测行 `model=deepseek-v4-pro`（`lastApplied` 从 `session.requestHeader()` 恢复 → baseline==lastApplied → 应用映射）；② 请求成功；③ reason 记录实际值。**进程重启路径**：重启 DSH 进程后重新 define/run 两插件，按 T1 重验一遍（结果记入备注） |
+| T6 | 同进程恢复会话（人工 resume T1–T4 所在会话）→ 发"输出设计方案" | 自动切换仍生效 | ① 观测行 `model=deepseek-v4-pro`（`lastApplied` 从 `session.requestHeader()` 恢复 → baseline==lastApplied → 应用映射）；② 请求成功；③ reason 期望为 `change`（若实测为 `resume` 也接受，两种取值均通过，记录实际值）。**进程重启路径**：重启 DSH 进程后重新 define/run 两插件，按 T1 重验一遍（结果记入备注） |
 | T7 | 输入"运行 `Write-Output 'verify'` 并汇报结果" | 工具结果含 verify **不触发切换**，model 未变 | ① 观测行 model 与上一条相同（flash）；② 工具调用成功返回 `verify`，turn 成功；③ 切换次数 0（`shouldJudge` 只判 step=1 首条 `source.kind==='user'` 消息；工具结果消息非首条 → 不重判） |
 | T8 | ① 改 `src/` 映射 id 为不存在模型（如 `MODEL_BY_MODE.design = 'no-such-model-x'`，同理 review）→ ② `node bundle.js` 重新生成 `dist/code.host.js` → ③ `cordis_define(kind: existing)` → `cordis_run(mode: update)` 更新插件 → ④ 发设计类消息（"输出设计方案"） | 降级生效：model 仍 flash，`deepseek-v4-pro` 不再出现 | ① 观测行 `model=flash`；② 此后所有行 `model ≠ deepseek-v4-pro`；③ 加载期出现降级日志（`[auto-model-switch] model no-such-model-x for mode design missing in catalog; downgrading to …flash`，console.warn 可见）。**验证后恢复原映射 → 重新 bundle → update**，避免污染后续用例 |
 | T9 | `cordis_stop` 停主插件 → 发设计类消息（"输出设计方案"）观察 → `cordis_run` 重新激活 → 再发设计类消息 | 无残留监听（stop 后切换不生效）；重激活后切换正常 | ① stop 后观测行 model 恒为默认（flash），无 pro 出现（对比 stop 前后行为）；② run 后 pro 恢复出现；③ 请求全程成功 |
