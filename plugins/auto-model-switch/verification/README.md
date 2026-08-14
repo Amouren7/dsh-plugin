@@ -23,9 +23,9 @@
 
 ---
 
-## 1. 前置核对（P0 环境核对 8 项 → P1 基线 → P2 模型 id 定死）
+## 1. 前置核对（P0 环境核对 9 项 → P1 基线 → P2 模型 id 定死）
 
-### P0 环境核对（8 项，逐项确认后打勾；任一不符 → 先修复环境再继续）
+### P0 环境核对（9 项，逐项确认后打勾；任一不符 → 先修复环境再继续）
 
 | # | 核对项 | 确认方法 | 预期 |
 |---|---|---|---|
@@ -37,6 +37,7 @@
 | P0-6 | 官方监听在场 | 插件**未激活**时 `/model` 默认选择仍生效（有基线可让位/可覆盖） | 默认模型存在，官方 `installModelSelection` 监听先注册 |
 | P0-7 | `session/event` 可订阅性 + **观测通道定档** | 见下方 P0-7 子流程 | 通道 A（文件）或通道 B（人工 /export）**一次性固定**，后续全部用例走同一通道 |
 | P0-8 | `console.warn` 可用（safeLog 依赖） | 激活主插件后发一条消息，会话日志可见 `[auto-model-switch]` 前缀输出；或临时在 observer apply 加 `console.warn` 探针 | 日志可见 / 至少不抛错 |
+| P0-9 | `agentDefaultModel.currentSelection()` 返回形状 | 探针调用 `ctx.get('agentDefaultModel').currentSelection()` 并打印结果 | 返回对象含 `{ provider, model }`；**若该服务键解析失败 → defaultSelection=undefined → isExplicitRoute 恒 true → 插件永久让位静默失效，此探针必须在任何用例前通过** |
 
 **P0-7 子流程（观测通道定档，本步一次性完成）**：
 
@@ -158,7 +159,7 @@ T8 会临时改动映射并恢复，恢复后确认 dist 产物与 git 一致（
 | T8（bundle 降级链路） | Task 4（bundle/dist 产物） | bundle 标记提取、`dist/code.host.js` 再生成 |
 
 **修订循环标准流程**：
-1. 改 `src/`（或 `bundle.js`）→ 跑 `node --test`（工作目录 `plugins/auto-model-switch`，**全量 41 通过 / 0 失败**）→ 有需要则 `node bundle.js` 重新生成 dist；
+1. 改 `src/`（或 `bundle.js`）→ 跑 `node --test`（工作目录 `plugins/auto-model-switch`，**全量 42 通过 / 0 失败**）→ 有需要则 `node bundle.js` 重新生成 dist；
 2. `cordis_define(kind: existing)` + `cordis_run(mode: update)` 更新插件；
 3. 重跑失败用例 + 其依赖用例（如 T2 失败重跑 T1→T2；T8 失败重跑 T8 全链路）；
 4. 全部绿 → 进入下一用例；连续 3 轮同一用例失败 → 暂停执行，回写任务报告记录阻塞点。

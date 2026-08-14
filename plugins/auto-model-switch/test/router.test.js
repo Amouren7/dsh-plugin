@@ -66,6 +66,12 @@ test('routeModel: strips inherited reasoningEffort when applying, keeps maxToken
   assert.equal(r.config.maxTokens, 2048);
 });
 
+test('routeModel: unknown mode falls back to implement (defensive)', () => {
+  const r = routeModel({ baseline: base, defaultSelection: defSel, lastApplied: undefined, agentOptions: undefined, mode: 'unknown' });
+  assert.equal(r.applied, true);
+  assert.equal(r.config.model, MODEL_BY_MODE.implement);
+});
+
 test('routeModel: mode mapping table is exact', () => {
   assert.deepEqual(MODEL_BY_MODE, { design: 'deepseek-v4-pro', review: 'deepseek-v4-pro', implement: 'deepseek-v4-flash' });
 });

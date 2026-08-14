@@ -36,7 +36,7 @@ function routeModel({ baseline, defaultSelection, lastApplied, agentOptions, mod
     return { applied: false, config: baseline };
   }
   const { reasoningEffort: _inherited, ...rest } = baseline;
-  const config = { ...rest, provider: PROVIDER, model: MODEL_BY_MODE[mode] };
+  const config = { ...rest, provider: PROVIDER, model: MODEL_BY_MODE[mode] ?? MODEL_BY_MODE.implement };
   return { applied: true, config };
 }
 // === bundle-end ===

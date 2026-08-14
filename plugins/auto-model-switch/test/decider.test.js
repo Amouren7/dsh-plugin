@@ -37,9 +37,11 @@ test('decideMode: design intent words are design', () => {
   assert.equal(decideMode({ text: '设计一个用户登录模块', planActive: false }), 'design');
 });
 
-test('decideMode: default is implement; empty text is implement', () => {
+test('decideMode: default is implement; empty/undefined text is implement without throwing', () => {
   assert.equal(decideMode({ text: '帮我看看这个文件', planActive: false }), 'implement');
   assert.equal(decideMode({ text: '', planActive: false }), 'implement');
+  assert.doesNotThrow(() => decideMode({ text: undefined, planActive: false }));
+  assert.equal(decideMode({ text: undefined, planActive: false }), 'implement');
 });
 
 test('decideMode: matching is case-insensitive', () => {

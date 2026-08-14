@@ -17,12 +17,13 @@ function containsAny(text, words) {
 
 // 决策函数（spec §3.2 优先级）：plan > 评审 > 实现/引用上文 > 文档产物/设计词 > 默认
 function decideMode({ text, planActive }) {
+  const safeText = typeof text === 'string' ? text : '';
   if (planActive) return 'design';
-  if (containsAny(text, KEYWORDS.review)) return 'review';
-  if (containsAny(text, KEYWORDS.implement)) return 'implement';
-  if (containsAny(text, KEYWORDS.reference) && containsAny(text, KEYWORDS.design)) return 'implement';
-  if (containsAny(text, KEYWORDS.docProduct)) return 'design';
-  if (containsAny(text, KEYWORDS.design)) return 'design';
+  if (containsAny(safeText, KEYWORDS.review)) return 'review';
+  if (containsAny(safeText, KEYWORDS.implement)) return 'implement';
+  if (containsAny(safeText, KEYWORDS.reference) && containsAny(safeText, KEYWORDS.design)) return 'implement';
+  if (containsAny(safeText, KEYWORDS.docProduct)) return 'design';
+  if (containsAny(safeText, KEYWORDS.design)) return 'design';
   return 'implement';
 }
 

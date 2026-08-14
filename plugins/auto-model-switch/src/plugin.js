@@ -60,7 +60,8 @@ function createPlugin(deps) {
 
   function verifyCatalog(llm) {
     if (!llm || typeof llm.listModels !== 'function') return;
-    llm.listModels(PROVIDER)
+    Promise.resolve()
+      .then(() => llm.listModels(PROVIDER))
       .then((models) => {
         const ids = new Set((Array.isArray(models) ? models : []).map((m) => m && m.id));
         for (const [mode, model] of Object.entries(MODEL_BY_MODE)) {

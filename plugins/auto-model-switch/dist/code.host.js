@@ -16,12 +16,13 @@ function containsAny(text, words) {
 
 // 决策函数（spec §3.2 优先级）：plan > 评审 > 实现/引用上文 > 文档产物/设计词 > 默认
 function decideMode({ text, planActive }) {
+  const safeText = typeof text === 'string' ? text : '';
   if (planActive) return 'design';
-  if (containsAny(text, KEYWORDS.review)) return 'review';
-  if (containsAny(text, KEYWORDS.implement)) return 'implement';
-  if (containsAny(text, KEYWORDS.reference) && containsAny(text, KEYWORDS.design)) return 'implement';
-  if (containsAny(text, KEYWORDS.docProduct)) return 'design';
-  if (containsAny(text, KEYWORDS.design)) return 'design';
+  if (containsAny(safeText, KEYWORDS.review)) return 'review';
+  if (containsAny(safeText, KEYWORDS.implement)) return 'implement';
+  if (containsAny(safeText, KEYWORDS.reference) && containsAny(safeText, KEYWORDS.design)) return 'implement';
+  if (containsAny(safeText, KEYWORDS.docProduct)) return 'design';
+  if (containsAny(safeText, KEYWORDS.design)) return 'design';
   return 'implement';
 }
 
@@ -79,7 +80,7 @@ function routeModel({ baseline, defaultSelection, lastApplied, agentOptions, mod
     return { applied: false, config: baseline };
   }
   const { reasoningEffort: _inherited, ...rest } = baseline;
-  const config = { ...rest, provider: PROVIDER, model: MODEL_BY_MODE[mode] };
+  const config = { ...rest, provider: PROVIDER, model: MODEL_BY_MODE[mode] ?? MODEL_BY_MODE.implement };
   return { applied: true, config };
 }
 
@@ -143,7 +144,8 @@ function createPlugin(deps) {
 
   function verifyCatalog(llm) {
     if (!llm || typeof llm.listModels !== 'function') return;
-    llm.listModels(PROVIDER)
+    Promise.resolve()
+      .then(() => llm.listModels(PROVIDER))
       .then((models) => {
         const ids = new Set((Array.isArray(models) ? models : []).map((m) => m && m.id));
         for (const [mode, model] of Object.entries(MODEL_BY_MODE)) {
