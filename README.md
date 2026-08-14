@@ -1,11 +1,11 @@
-# dsh-model-switch
+﻿# dsh-model-switch
 
 > **DSH 自动模型切换插件** —— 像 Claude Code 的 Auto Model Switching 一样，让 DSH 根据任务类型自动选择模型：**关键思考用 pro，日常执行用 flash**，省钱、省延迟、还不用手动切。
 
 [![DSH](https://img.shields.io/badge/DSH-0.1.0--rc.6-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
 [![Cordis](https://img.shields.io/badge/Cordis-plugin-3EAF7C)](#)
 [![License](https://img.shields.io/badge/License-MIT-blue)](#)
-[![Tests](https://img.shields.io/badge/Tests-42%2F42-green)](#)
+[![Tests](https://img.shields.io/badge/Tests-44%2F44-green)](#)
 
 在 DSH（DeepSeek Harness，Cordis 插件架构）会话中，模型不再固定一个：插件监听每次请求前的路由点，按任务类型在 DeepSeek 官方双模型之间自动切换——
 
@@ -96,11 +96,11 @@ plan 模式激活        → design（最高）
 | 判定关键词（评审/实现/设计词表） | `src/decider.js` 的 `KEYWORDS` |
 | 决策优先级 | `src/decider.js` 的 `decideMode` |
 
-改完跑 `npm test`（42 个单元测试）确认，然后重新 `pnpm add file:` 更新 profile 链接。
+改完跑 `npm test`（44 个单元测试）确认，然后重新 `pnpm add file:` 更新 profile 链接。
 
 ## 测试与验证
 
-- **单元测试**：42/42 通过（`cd plugins/auto-model-switch && npm test`）
+- **单元测试**：44/44 通过（`cd plugins/auto-model-switch && npm test`）
 - **集成验证**：真实 DSH 环境实测通过（实现→flash、复查→pro、连续消息不抖动、工具结果不误判、目录降级与恢复）——见 [`verification/verification-record-final.md`](plugins/auto-model-switch/verification/verification-record-final.md)
 - plan 模式进出、`/model` 手动选择、会话恢复等交互用例已由单测覆盖，真机待补验
 
@@ -109,7 +109,7 @@ plan 模式激活        → design（最高）
 ```
 ├── plugins/auto-model-switch/
 │   ├── src/          # 源码：decider（判定器）/ router（路由器）/ plugin（Cordis 组装）
-│   ├── test/         # 42 个单元测试（node:test，零依赖）
+│   ├── test/         # 44 个单元测试（node:test，零依赖）
 │   ├── lib/          # 固化安装包入口
 │   ├── dist/         # 动态插件产物（code.host.js）
 │   ├── observer/     # 观测插件（集成验证用）
