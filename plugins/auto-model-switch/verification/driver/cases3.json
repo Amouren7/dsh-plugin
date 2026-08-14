@@ -1,0 +1,22 @@
+[
+  {
+    "label": "install",
+    "prompt": "你的工作目录是 D:\\Deepseek Project。你是 cordis agent preset 验证会话。\n\n本轮完成：\n1. 完整读取 plugins\\auto-model-switch\\verification\\README.md 与 EXECUTE.md。\n2. 执行 P0 环境核对 9 项（能实际执行的做，不能的标注）。\n3. 安装主插件：read plugins\\auto-model-switch\\dist\\code.host.js 全文 → cordis_define（kind:new，idPrefix=amsw，code.host=全文）→ cordis_run 激活。\n4. 汇报：P0 结果 + pluginId/packageId + 激活状态。\n\n约束：除 verification/ 目录外不要写任何文件；不要修改源码。"
+  },
+  {
+    "label": "T7-fixed",
+    "prompt": "运行 Write-Output 'check' 并汇报结果"
+  },
+  {
+    "label": "T8-setup",
+    "prompt": "执行 T8 错误路径准备（本会话插件已在 run，用其 pluginId 做 existing 更新）：\n1. 用 pwsh 以显式 UTF-8（[System.IO.File]::ReadAllText/WriteAllText with UTF8Encoding，勿用默认编码）把 plugins/auto-model-switch/src/router.js 中 MODEL_BY_MODE 的 design/review 值 deepseek-v4-pro 临时改为 deepseek-v4-doesnotexist（先抄录原行）。\n2. 运行 node plugins/auto-model-switch/bundle.js 重建 dist/code.host.js。\n3. 重新 read dist/code.host.js 全文 → cordis_define（kind:existing，pluginId=本会话刚激活的 amsw pluginId）→ cordis_run（mode:update）。\n汇报：源码 diff、bundle 输出、define/run 返回、插件状态。"
+  },
+  {
+    "label": "T8-verify",
+    "prompt": "请输出用户登录模块的设计方案"
+  },
+  {
+    "label": "T8-restore",
+    "prompt": "恢复 T8 修改：用 pwsh 显式 UTF-8 把 plugins/auto-model-switch/src/router.js 的 deepseek-v4-doesnotexist 改回 deepseek-v4-pro，node plugins/auto-model-switch/bundle.js 重建，重新 read dist/code.host.js → cordis_define(existing 同 pluginId) → cordis_run(mode:update)，然后在 plugins/auto-model-switch 跑 node --test 确认 42/42 全绿。汇报恢复结果与测试输出。"
+  }
+]

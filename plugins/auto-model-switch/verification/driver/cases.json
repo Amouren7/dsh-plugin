@@ -1,0 +1,50 @@
+[
+  {
+    "label": "install-p0",
+    "prompt": "你的工作目录是 D:\\Deepseek Project。你是一个运行在 cordis agent preset 会话中的验证执行 agent。\n\n第一步（本轮完成）：\n1. 完整读取 plugins\\auto-model-switch\\verification\\README.md（操作手册）与 EXECUTE.md。\n2. 执行 P0 环境核对（README §1，9 项探针，能实际执行的做，不能的标注）。\n3. 安装主插件：read plugins\\auto-model-switch\\dist\\code.host.js 全文 → cordis_define（kind:new，idPrefix 建议 amsw，code.host=全文）→ cordis_run 激活。\n4. 汇报：P0 各项结果 + 插件激活结果（pluginId/packageId/状态）。\n\n注意：不要执行 T 用例消息，不要修改任何源码文件。"
+  },
+  {
+    "label": "T1-plan",
+    "prompt": "/plan 输出设计方案"
+  },
+  {
+    "label": "T1b-design",
+    "prompt": "请输出用户登录模块的设计方案"
+  },
+  {
+    "label": "T2b-implement-ref",
+    "prompt": "按上面的设计写代码"
+  },
+  {
+    "label": "T3-review",
+    "prompt": "复查测试，检查边界条件"
+  },
+  {
+    "label": "T4-1",
+    "prompt": "继续"
+  },
+  {
+    "label": "T4-2",
+    "prompt": "处理一下这个问题"
+  },
+  {
+    "label": "T4-3",
+    "prompt": "好的"
+  },
+  {
+    "label": "T7-tool-result",
+    "prompt": "运行 Write-Output 'verify' 并汇报结果"
+  },
+  {
+    "label": "T8-setup",
+    "prompt": "执行 T8 错误路径准备：用 pwsh 把 plugins/auto-model-switch/src/decider.js 中 model 映射的 deepseek-v4-pro 临时改为 deepseek-v4-doesnotexist（记录原值），然后运行 node plugins/auto-model-switch/bundle.js 重建产物，再 cordis_define（kind:existing，原 pluginId）追加新 package，cordis_run（mode:update）重载。完成后汇报操作结果。"
+  },
+  {
+    "label": "T8-verify",
+    "prompt": "请输出用户登录模块的设计方案"
+  },
+  {
+    "label": "T8-restore",
+    "prompt": "用 pwsh 把 src/decider.js 的 deepseek-v4-doesnotexist 改回 deepseek-v4-pro，node plugins/auto-model-switch/bundle.js 重建，cordis_define(existing)+cordis_run(update) 重载，确认恢复。汇报恢复结果。"
+  }
+]

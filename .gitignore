@@ -1,1 +1,5 @@
 node_modules/
+
+# 工具/过程目录（非项目资产）
+.skill-setup/
+.superpowers/

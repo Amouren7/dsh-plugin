@@ -1,0 +1,18 @@
+[
+  {
+    "label": "T7-fixed",
+    "prompt": "运行 Write-Output 'check' 并汇报结果"
+  },
+  {
+    "label": "T8-setup",
+    "prompt": "执行 T8 错误路径准备：用 pwsh 以显式 UTF-8（[System.IO.File]::ReadAllText/WriteAllText，勿用默认编码）把 plugins/auto-model-switch/src/router.js 中 MODEL_BY_MODE 的 deepseek-v4-pro 临时改为 deepseek-v4-doesnotexist（先记录原行内容），然后运行 node plugins/auto-model-switch/bundle.js 重建产物，再 cordis_define（kind:existing，用你当前会话已激活的该插件原 pluginId）追加新 package，cordis_run（mode:update）重载。汇报：修改 diff、bundle 结果、define/run 返回的 pluginId/packageId、插件状态。"
+  },
+  {
+    "label": "T8-verify",
+    "prompt": "请输出用户登录模块的设计方案"
+  },
+  {
+    "label": "T8-restore",
+    "prompt": "用 pwsh 显式 UTF-8 把 plugins/auto-model-switch/src/router.js 的 deepseek-v4-doesnotexist 改回 deepseek-v4-pro（恢复原映射），node plugins/auto-model-switch/bundle.js 重建，cordis_define(existing)+cordis_run(update) 重载，然后在 plugins/auto-model-switch 跑 node --test 确认 42/42 全绿。汇报恢复结果与测试输出。"
+  }
+]

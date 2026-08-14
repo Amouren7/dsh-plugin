@@ -30,5 +30,8 @@
 ## 项目说明
 
 - 当前项目：DSH 自动模型切换插件（auto-model-switch）
+- 项目主页：`README.md`（结构地图、核心机制、使用与验证状态）
 - 设计文档：`docs/superpowers/specs/`
-- 实现形态：动态 Cordis 插件验证 → 固化 npm 插件包
+- 实现计划：`docs/superpowers/plans/`
+- 插件本体：`plugins/auto-model-switch/`（src/ 三模块 + test/ 42 用例 + verification/ 验证包）
+- 实现形态：动态 Cordis 插件验证 → 固化 npm 插件包（spec §8，未执行）
