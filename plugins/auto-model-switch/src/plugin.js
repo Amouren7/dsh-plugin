@@ -25,7 +25,9 @@ function firstText(message) {
   return block && typeof block.text === 'string' ? block.text : '';
 }
 
-function createPlugin({ decideMode, shouldJudge, foldPlanActive, routeModel, MODEL_BY_MODE, PROVIDER, safeLog: log = safeLog }) {
+function createPlugin(deps) {
+  const { decideMode, shouldJudge, foldPlanActive, routeModel, MODEL_BY_MODE, PROVIDER } = deps;
+  const log = typeof deps.safeLog === 'function' ? deps.safeLog : safeLog;
   const state = new WeakMap();
 
   function getState(agent) {
@@ -40,7 +42,7 @@ function createPlugin({ decideMode, shouldJudge, foldPlanActive, routeModel, MOD
   }
 
   // plan 信号（spec §4.1 两路获取）：agent 作用域 ctx → fold 会话事件 → false
-  function planActiveFor(agent, hostCtx) {
+  function planActiveFor(agent) {
     try {
       const scoped = agent && agent.ctx && typeof agent.ctx.get === 'function' ? agent.ctx.get('planMode') : undefined;
       if (scoped && typeof scoped.get === 'function') {
@@ -83,7 +85,7 @@ function createPlugin({ decideMode, shouldJudge, foldPlanActive, routeModel, MOD
           if (shouldJudge({ step, firstMessageIsUser: isUser })) {
             const text = firstText(first);
             const entry = getState(agent);
-            entry.mode = decideMode({ text, planActive: planActiveFor(agent, ctx) });
+            entry.mode = decideMode({ text, planActive: planActiveFor(agent) });
           }
         } catch (error) {
           log(`decider failed; keeping mode: ${String(error && error.message || error)}`);
@@ -94,12 +96,7 @@ function createPlugin({ decideMode, shouldJudge, foldPlanActive, routeModel, MOD
       // prepend：动态插件激活晚于 agent 创建，官方监听必然先注册且无条件覆盖；
       // 插件须为最外层，其返回值即最终配置（spec §4.1）。
       ctx.on('agent/request', async (payload, next) => {
-        let baseline;
-        try {
-          baseline = await next(); // 在 try 外：next 异常自然传播，插件不重试
-        } catch (error) {
-          throw error;
-        }
+        const baseline = await next(); // next 异常自然传播，插件不重试
         try {
           const { agent } = payload;
           const entry = getState(agent);

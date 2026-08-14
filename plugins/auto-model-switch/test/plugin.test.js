@@ -117,6 +117,25 @@ test('plugin: plan signal falls back to folded session events', async () => {
   assert.equal(config.model, 'deepseek-v4-pro');
 });
 
+test('plugin: scoped planMode pending wins over active (pending ?? active)', async () => {
+  const { ctx, listeners } = makeCtx();
+  const plugin = createPlugin(deps);
+  plugin.apply(ctx);
+  const baseline = { ...DEFAULT_SELECTION };
+
+  // { active: false, pending: true } → planActive=true → design (pro)，即便消息含 implement 关键词
+  const agentPending = makeAgent({ scopedPlanMode: { get: () => ({ active: false, pending: true }) } });
+  await listeners['agent/pre-step'][0]({ agent: agentPending, messages: [userMsg('请实现用户登录模块')], step: 1, turn: 1, signal: undefined }, () => Promise.resolve({ kind: 'enter', messages: [] }));
+  const configPending = await listeners['agent/request'][0]({ agent: agentPending, step: 2, turn: 1, signal: undefined }, () => Promise.resolve({ ...baseline }));
+  assert.equal(configPending.model, 'deepseek-v4-pro');
+
+  // { active: true, pending: false } → pending 已定义即优先 → planActive=false → implement (flash)
+  const agentActive = makeAgent({ scopedPlanMode: { get: () => ({ active: true, pending: false }) } });
+  await listeners['agent/pre-step'][0]({ agent: agentActive, messages: [userMsg('请实现用户登录模块')], step: 1, turn: 1, signal: undefined }, () => Promise.resolve({ kind: 'enter', messages: [] }));
+  const configActive = await listeners['agent/request'][0]({ agent: agentActive, step: 2, turn: 1, signal: undefined }, () => Promise.resolve({ ...baseline }));
+  assert.equal(configActive.model, 'deepseek-v4-flash');
+});
+
 test('plugin: official-installModelSelection-style outer listener does not clobber (prepend chain)', async () => {
   const { ctx, listeners } = makeCtx();
   const plugin = createPlugin(deps);
