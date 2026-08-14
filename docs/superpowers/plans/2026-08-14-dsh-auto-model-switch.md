@@ -1,4 +1,4 @@
-# DSH 自动模型切换插件 Implementation Plan（v2）
+﻿# DSH 自动模型切换插件 Implementation Plan（v2）
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -40,7 +40,7 @@
 - [ ] **Step 1: 初始化项目**
 
 ```bash
-cd "D:\Deepseek Project"
+cd "D:\Deepseek Project\auto-model-switch"
 git init
 mkdir -p plugins/auto-model-switch/src plugins/auto-model-switch/test plugins/auto-model-switch/dist
 ```

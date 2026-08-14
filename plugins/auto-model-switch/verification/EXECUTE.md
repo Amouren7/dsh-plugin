@@ -1,4 +1,4 @@
-# 集成验证执行指令（给 cordis preset 会话中的 agent）
+﻿# 集成验证执行指令（给 cordis preset 会话中的 agent）
 
 > 本文件是 Task 5 集成验证的**执行入口**。你在一个 **cordis agent preset** 会话中
 > （工具列表里能看到 `cordis_inspect_list` / `cordis_define` / `cordis_run` 等），
@@ -7,7 +7,7 @@
 
 ## 你的任务
 
-在 `D:\Deepseek Project` 工作区中，把自动模型切换插件（动态 Cordis 插件）安装进
+在 `D:\Deepseek Project\auto-model-switch` 工作区中，把自动模型切换插件（动态 Cordis 插件）安装进
 当前会话并跑完全部验证用例，产出验收记录。不要修改任何源码（`src/`、`dist/`、
 `observer/`、`verification/README.md` 均只读；唯一可写的是 `verification/` 下的
 记录文件与 `header-events.jsonl`）。

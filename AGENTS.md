@@ -1,6 +1,6 @@
-# DSH 项目级指令（Deepseek Project）
+﻿# DSH 项目级指令（Deepseek Project）
 
-> 本文件为本项目（D:\Deepseek Project）的规则文件，DSH 会话自动加载。
+> 本文件为本项目（D:\Deepseek Project\auto-model-switch）的规则文件，DSH 会话自动加载。
 > 全局规则见 `~/.dsh/AGENTS.md`，此处只放本项目特定规则。
 
 ## 工作流程习惯（用户约定，必须遵守）

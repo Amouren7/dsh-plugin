@@ -1,4 +1,4 @@
-# DSH 自动模型切换插件（auto-model-switch）
+﻿# DSH 自动模型切换插件（auto-model-switch）
 
 在 DSH（DeepSeek Harness，Cordis 插件架构）中实现 **Claude Code 式模型自动切换**：
 根据任务类型自动在 DeepSeek 官方双模型间路由——
@@ -12,7 +12,7 @@
 ## 项目结构
 
 ```
-D:\Deepseek Project\
+D:\Deepseek Project\auto-model-switch\
 ├── AGENTS.md                        # 项目规则（工作流约定：文档评审并行 / 执行串行）
 ├── README.md                        # 本文件
 ├── docs/
