@@ -34,4 +34,4 @@
 - 设计文档：`docs/superpowers/specs/`
 - 实现计划：`docs/superpowers/plans/`
 - 插件本体：`plugins/auto-model-switch/`（src/ 三模块 + test/ 42 用例 + verification/ 验证包）
-- 实现形态：动态 Cordis 插件验证 → 固化 npm 插件包（spec §8，未执行）
+- 实现形态：已固化安装至 DSH web profile（cordis.patch.yml + node_modules file: 链接，全局生效）

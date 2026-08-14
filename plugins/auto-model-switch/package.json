@@ -1,8 +1,14 @@
 {
   "name": "dsh-auto-model-switch",
   "version": "0.1.0",
+  "description": "DSH Cordis plugin — auto model switching by task type (design/review → deepseek-v4-pro, implement → deepseek-v4-flash)",
   "private": true,
   "type": "commonjs",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "test": "node --test"
   }

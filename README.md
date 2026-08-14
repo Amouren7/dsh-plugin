@@ -54,7 +54,7 @@ cd plugins/auto-model-switch
 npm test          # 42 个单元测试
 ```
 
-**动态插件激活**（临时，会话级）：在 cordis preset 会话中按 `verification/EXECUTE.md` 执行
+**动态插件激活**（备用，会话级，仅调试用）：在 cordis preset 会话中按 `verification/EXECUTE.md` 执行
 （read `dist/code.host.js` → `cordis_define(kind:"new")` → `cordis_run`）。
 
 **集成验证**（T1–T10）：按 `verification/README.md`；可复用 `verification/driver/`
